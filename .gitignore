@@ -1,0 +1,30 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+*.sqlite3
+media/
+staticfiles/
+*.log
+
+# Environment
+.env
+backend/.env
+frontend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+coverage/
+
+# ML saved artifacts (reproducible via training script)
+ml_engine/artifacts/*.joblib
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+skill,job_role,industry,location,period_month,job_postings_count,avg_salary,growth_rate
+Python,Data Scientist,Data Science,Bengaluru,2026-10,240,1250000,15.5
+SQL,Data Analyst,Data & Analytics,Hyderabad,2026-10,210,980000,12.0
+Large Language Models,AI Engineer,AI & Machine Learning,Bengaluru,2026-10,165,1850000,36.2
+React,Frontend React Developer,Web Engineering,Pune,2026-10,185,1100000,14.1
+Docker,DevOps Engineer,Cloud Infrastructure,Mumbai,2026-10,160,1350000,16.8
+Power BI,BI Developer,Data & Analytics,Gurugram,2026-10,142,900000,14.0
