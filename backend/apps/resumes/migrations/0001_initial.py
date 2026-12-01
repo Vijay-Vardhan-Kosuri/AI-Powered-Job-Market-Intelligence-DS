@@ -66,7 +66,7 @@ class Migration(migrations.Migration):
                 ('category_name', models.CharField(blank=True, default='', max_length=120)),
                 ('extraction_method', models.CharField(default='nlp_taxonomy', max_length=50)),
                 ('confidence', models.FloatField(default=0.9)),
-                ('is_confirmed_by_user', models.BooleanField(default=True)),
+                ('is_confirmed_by_user', models.BooleanField(default=False)),
                 ('created_at', models.DateTimeField(default=django.utils.timezone.now)),
                 ('skill', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='extracted_occurrences', to='skills.skill')),
                 ('resume', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='extracted_skills', to='resumes.resume')),

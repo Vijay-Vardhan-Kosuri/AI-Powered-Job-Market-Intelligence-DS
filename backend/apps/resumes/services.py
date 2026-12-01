@@ -80,6 +80,7 @@ def analyze_resume_text_and_persist(resume: Resume, raw_text: str) -> ResumeAnal
             category_name=item["category_name"],
             extraction_method=item["extraction_method"],
             confidence=item["confidence"],
+            is_confirmed_by_user=False,
         )
         # Do not infer proficiency from keyword occurrence alone (leave proficiency_level=None)
         CandidateSkill.objects.get_or_create(

@@ -1,5 +1,6 @@
 from pathlib import Path
 from django.conf import settings
+from django.db import transaction
 from rest_framework import status, views
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
@@ -127,13 +128,29 @@ class ResumeDetailView(views.APIView):
     permission_classes = [HasCareerScopePermission]
     required_permission = "resumes.upload"
 
+    @transaction.atomic
     def delete(self, request, pk):
-        resume = Resume.objects.filter(pk=pk, candidate=request.user).first()
+        resume = Resume.objects.select_for_update().filter(pk=pk, candidate=request.user).first()
         if not resume:
             return Response({"detail": "Resume not found."}, status=404)
+
+        was_primary = resume.is_primary
         resume.is_active = False
         resume.is_primary = False
         resume.save(update_fields=["is_active", "is_primary"])
+
+        if was_primary:
+            replacement = (
+                Resume.objects.select_for_update()
+                .filter(candidate=request.user, is_active=True)
+                .order_by("-created_at", "-id")
+                .first()
+            )
+            if replacement:
+                Resume.objects.filter(candidate=request.user, is_primary=True).update(is_primary=False)
+                replacement.is_primary = True
+                replacement.save(update_fields=["is_primary"])
+
         log_audit_event(
             actor=request.user,
             action="RESUME_DELETED",

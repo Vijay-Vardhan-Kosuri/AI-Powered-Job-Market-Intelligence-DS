@@ -1,5 +1,4 @@
 """Seed CareerScope with RBAC catalog, 105+ skills, 32 job roles, 54 jobs, demo accounts, resumes, market data, and trained ML models."""
-import random
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import transaction
@@ -496,52 +495,48 @@ class Command(BaseCommand):
         work_modes = ["hybrid", "onsite", "remote"]
         emp_types = ["full_time", "full_time", "full_time", "internship", "contract"]
         created_jobs = []
-        if Job.objects.count() < 50:
-            Job.objects.filter(is_sample_data=True).delete()
-            rng = random.Random(42)
-            roles_list = list(roles_map.values())
-            for idx in range(54):
-                role = roles_list[idx % len(roles_list)]
-                comp = companies[idx % len(companies)]
-                loc = locations[idx % len(locations)]
-                wm = "remote" if loc == "Remote" else work_modes[idx % len(work_modes)]
-                et = emp_types[idx % len(emp_types)]
-                core = list(role.core_skills.all())
-                req_subset = core[: max(3, min(5, len(core) - 1))]
-                pref_subset = core[len(req_subset):]
-                rec_owner = recruiter_profile if comp == companies[0] else None
+        Job.objects.filter(is_sample_data=True).delete()
+        roles_list = list(roles_map.values())
+        for idx in range(54):
+            role = roles_list[idx % len(roles_list)]
+            comp = companies[idx % len(companies)]
+            loc = locations[idx % len(locations)]
+            wm = "remote" if loc == "Remote" else work_modes[idx % len(work_modes)]
+            et = emp_types[idx % len(emp_types)]
+            core = list(role.core_skills.all())
+            req_subset = core[: max(3, min(5, len(core) - 1))]
+            pref_subset = core[len(req_subset):]
+            rec_owner = recruiter_profile if comp == companies[0] else None
 
-                job = Job.objects.create(
-                    title=f"{role.title}" if idx < len(roles_list) else f"{role.title} ({'Junior' if idx % 2 == 0 else 'Associate'})",
-                    company=comp,
-                    recruiter=rec_owner,
-                    job_role=role,
-                    category=role.category,
-                    description=(
-                        f"[Demonstration Sample Job] {comp.name} is seeking a motivated {role.title} "
-                        f"in {loc} to collaborate across {role.category} initiatives, deliver scalable analytics "
-                        f"and engineering solutions, and partner with cross-functional teams."
-                    ),
-                    requirements_text=f"Proficiency in {', '.join(s.name for s in req_subset)}.",
-                    location=loc,
-                    work_mode=wm,
-                    employment_type=et,
-                    experience_min=role.experience_min,
-                    experience_max=role.experience_max,
-                    education_requirement=role.typical_education,
-                    salary_min=role.avg_salary_min,
-                    salary_max=role.avg_salary_max,
-                    status="approved",
-                    is_active=True,
-                    is_sample_data=True,
-                )
-                for s in req_subset:
-                    JobRequiredSkill.objects.get_or_create(job=job, skill=s)
-                for s in pref_subset:
-                    JobPreferredSkill.objects.get_or_create(job=job, skill=s)
-                created_jobs.append(job)
-        else:
-            created_jobs = list(Job.objects.all())
+            job = Job.objects.create(
+                title=f"{role.title}" if idx < len(roles_list) else f"{role.title} ({'Junior' if idx % 2 == 0 else 'Associate'})",
+                company=comp,
+                recruiter=rec_owner,
+                job_role=role,
+                category=role.category,
+                description=(
+                    f"[Demonstration Sample Job] {comp.name} is seeking a motivated {role.title} "
+                    f"in {loc} to collaborate across {role.category} initiatives, deliver scalable analytics "
+                    f"and engineering solutions, and partner with cross-functional teams."
+                ),
+                requirements_text=f"Proficiency in {', '.join(s.name for s in req_subset)}.",
+                location=loc,
+                work_mode=wm,
+                employment_type=et,
+                experience_min=role.experience_min,
+                experience_max=role.experience_max,
+                education_requirement=role.typical_education,
+                salary_min=role.avg_salary_min,
+                salary_max=role.avg_salary_max,
+                status="approved",
+                is_active=True,
+                is_sample_data=True,
+            )
+            for s in req_subset:
+                JobRequiredSkill.objects.get_or_create(job=job, skill=s)
+            for s in pref_subset:
+                JobPreferredSkill.objects.get_or_create(job=job, skill=s)
+            created_jobs.append(job)
 
         # 9. Candidate Profiles, Resumes, Skills, Recommendations & Applications
         self.stdout.write("Seeding candidate profiles, synthetic resumes, and recommendations...")
