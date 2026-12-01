@@ -54,7 +54,7 @@ class ExtractedSkill(models.Model):
     category_name = models.CharField(max_length=120, blank=True, default="")
     extraction_method = models.CharField(max_length=50, default="nlp_taxonomy")
     confidence = models.FloatField(default=0.9)
-    is_confirmed_by_user = models.BooleanField(default=True)
+    is_confirmed_by_user = models.BooleanField(default=False)
     created_at = models.DateTimeField(default=timezone.now)
 
     class Meta:

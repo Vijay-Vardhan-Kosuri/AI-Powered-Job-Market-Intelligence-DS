@@ -156,8 +156,8 @@ class CareerScopeBackendTestSuite(APITestCase):
             skill__name="Power BI",
             source="extracted",
         ).first()
-        if cs:
-            self.assertIsNone(cs.proficiency_level)
+        self.assertIsNotNone(cs)
+        self.assertIsNone(cs.proficiency_level)
 
         recs_resp = cand_client.get("/api/v1/recommendations/")
         self.assertEqual(recs_resp.status_code, 200)
