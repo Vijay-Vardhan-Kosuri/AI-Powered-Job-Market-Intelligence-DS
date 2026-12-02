@@ -51,6 +51,10 @@ class SkillDemandRecord(models.Model):
     class Meta:
         db_table = "skill_demand_records"
         ordering = ["-period_month", "-job_postings_count"]
+        indexes = [
+            models.Index(fields=["period_month", "industry"], name="idx_demand_month_ind"),
+            models.Index(fields=["skill", "period_month"], name="idx_demand_skill_month"),
+        ]
 
 
 class SkillClusterSummary(models.Model):
