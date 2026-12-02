@@ -83,3 +83,9 @@ class CandidateProgress(models.Model):
     class Meta:
         db_table = "candidate_progress"
         unique_together = ("candidate", "skill")
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(progress_percent__gte=0, progress_percent__lte=100),
+                name="chk_progress_pct_0_100",
+            ),
+        ]
