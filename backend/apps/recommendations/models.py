@@ -30,6 +30,9 @@ class CareerRecommendation(models.Model):
     class Meta:
         db_table = "career_recommendations"
         ordering = ["-compatibility_score", "-generated_at"]
+        indexes = [
+            models.Index(fields=["candidate", "-compatibility_score"], name="idx_rec_cand_score"),
+        ]
 
 
 class SkillGapAnalysis(models.Model):
