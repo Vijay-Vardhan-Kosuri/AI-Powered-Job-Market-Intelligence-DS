@@ -29,6 +29,9 @@ class AuditLog(models.Model):
     class Meta:
         db_table = "audit_logs"
         ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["action", "-created_at"], name="idx_audit_action_dt"),
+        ]
 
 
 class SupportRequest(models.Model):
