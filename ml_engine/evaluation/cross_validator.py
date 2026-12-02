@@ -19,5 +19,8 @@ def run_stratified_cv(texts: List[str], labels: List[str], n_splits: int = 3) ->
     return {
         "n_splits": n_splits,
         "mean_accuracy": round(float(np.mean(scores["test_accuracy"])), 4),
+        "std_accuracy": round(float(np.std(scores["test_accuracy"])), 4),
         "mean_f1_weighted": round(float(np.mean(scores["test_f1_weighted"])), 4),
+        "std_f1_weighted": round(float(np.std(scores["test_f1_weighted"])), 4),
+        "fold_accuracies": [round(float(v), 4) for v in scores["test_accuracy"]],
     }
