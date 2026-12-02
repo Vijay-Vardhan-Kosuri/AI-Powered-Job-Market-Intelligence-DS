@@ -12,6 +12,9 @@ class ActiveJobQuerySet(models.QuerySet):
     def remote_friendly(self):
         return self.approved_active().filter(work_mode__in=["remote", "hybrid"])
 
+    def within_experience(self, years: float):
+        return self.approved_active().filter(experience_min__lte=years)
+
 
 def get_active_jobs_queryset(model_cls):
     return ActiveJobQuerySet(model_cls, using=model_cls._default_manager.db).approved_active()
