@@ -82,6 +82,10 @@ class Job(models.Model):
     class Meta:
         db_table = "jobs"
         ordering = ["-posted_at"]
+        indexes = [
+            models.Index(fields=["status", "is_active", "-posted_at"], name="idx_jobs_status_active_dt"),
+            models.Index(fields=["category", "location"], name="idx_jobs_cat_loc"),
+        ]
 
     def __str__(self):
         return f"{self.title} at {self.company.name}"
@@ -136,6 +140,9 @@ class JobApplication(models.Model):
         db_table = "job_applications"
         unique_together = ("job", "candidate")
         ordering = ["-applied_at"]
+        indexes = [
+            models.Index(fields=["job", "status"], name="idx_jobapp_job_status"),
+        ]
 
 
 class SavedJob(models.Model):
