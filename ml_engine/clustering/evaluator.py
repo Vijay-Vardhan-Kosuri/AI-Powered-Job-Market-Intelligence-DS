@@ -1,5 +1,5 @@
 """Evaluate K-Means clustering quality using Silhouette Score and Inertia."""
-from typing import Dict, List
+from typing import Dict, List, Optional
 from sklearn.cluster import KMeans
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import silhouette_score
@@ -19,3 +19,11 @@ def evaluate_k_range(texts: List[str], k_min: int = 2, k_max: int = 6) -> List[D
         sil = float(silhouette_score(matrix, labels)) if len(set(labels)) > 1 else 0.0
         results.append({"k": k, "silhouette_score": round(sil, 4), "inertia": round(float(km.inertia_), 2)})
     return results
+
+
+def recommend_optimal_k(texts: List[str], k_min: int = 2, k_max: int = 6) -> Optional[int]:
+    evaluated = evaluate_k_range(texts, k_min=k_min, k_max=k_max)
+    if not evaluated:
+        return None
+    best = max(evaluated, key=lambda row: row["silhouette_score"])
+    return int(best["k"])
