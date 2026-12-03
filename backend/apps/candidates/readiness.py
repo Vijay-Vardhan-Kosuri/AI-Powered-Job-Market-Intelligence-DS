@@ -20,3 +20,14 @@ def compute_readiness_components(
         "learning_points": learning_pts,
         "total_readiness": total,
     }
+
+
+def build_readiness_tips(profile_completion_pct: int, skills_count: int, has_resume: bool) -> List[str]:
+    tips: List[str] = []
+    if not has_resume:
+        tips.append("Upload a PDF or DOCX resume to unlock automated skill extraction.")
+    if profile_completion_pct < 80:
+        tips.append("Complete your headline, degree, and target role to improve profile score.")
+    if skills_count < 8:
+        tips.append("Add verified technical skills or complete learning milestones.")
+    return tips
