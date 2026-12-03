@@ -10,3 +10,10 @@ def validate_strong_password(password: str):
         raise ValidationError("Password must contain at least one uppercase letter.")
     if not re.search(r"\d", password):
         raise ValidationError("Password must contain at least one digit.")
+
+
+def validate_phone_number(phone: str) -> str:
+    cleaned = re.sub(r"[\s()-]", "", (phone or "").strip())
+    if cleaned and not re.match(r"^\+?\d{10,15}$", cleaned):
+        raise ValidationError("Phone number must contain 10 to 15 digits.")
+    return cleaned
